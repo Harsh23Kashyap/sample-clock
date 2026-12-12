@@ -1,0 +1,21 @@
+{
+  "PROTOCOL.md": "023b38b7536eac83a34c68ebb9f82256696f82bdf8bb2388c5d28bc1c4d013c6",
+  "requirements.txt": "48621b2fe5df2ae117e47c85e12fe80aabe6d922f4f687b4d46f6125cdc98c49",
+  "vendor/augmentation.py": "48d5005b04005841346c08db50b3dccaf4f42f54f3fc3f6977c0fd28ae40a10e",
+  "LICENSE": "081da57df5a01e440fa13800dde5ee0194f5aa9555444351503e762fbf3ef680",
+  "study/run.py": "3d469d8a60decb3c7ec3f3941074cfd9f368a71632fd05e349233f5a07549d22",
+  "study/check.py": "e590bee30b9f499e9d9cd8cffa788393e289da0f7171f304c1bad187db5a28fe",
+  "PAPER_READ_COVERAGE.json": "f57424bccee07ecd6945b04af9688aa5b63a8c44daef8ab301d0caa74a0f12ca",
+  "SOURCE_READ_COVERAGE.json": "d918fca8c96213033c4becd6bf1f2db0b5182e6a873484e13d094f4c3d10691f",
+  "FIRST_FAILURE.json": "136ed6187069f957da4484635aba070886b5083eb0390259d287bb97f0f0ce5b",
+  "REPRODUCTION_ENVIRONMENT.txt": "4ad739f761cd6e9dbec78ba4fddc2cac895714e0cad96ba1d8b0cadc1a3ab52e",
+  "results/first-records.json": "9f51b79719a93964221143c75b40d9d1b04c9d7d0665e9de5aee87a179c96948",
+  "results/first-run.log": "9435b1b6b30fc642769f0526273636d4145fa944babe5e1cc3c5d193dc472fa1",
+  "results/records.json": "9f51b79719a93964221143c75b40d9d1b04c9d7d0665e9de5aee87a179c96948",
+  "results/summary.json": "70f3520a97fe53f85b88af9c3dff0f289c12d4760e4b53c4bd4e92f84677f0c1",
+  "results/outputs.npy": "37ccac0bee7536d3bc37960f72a5579ddd98586e4fc63b69399a063e05998b3e",
+  "results/serialization-fixed-run.log": "72e23792f2602ec03e34dfe21923832de24a0a778a74b08f8d58d92a9d0e9078",
+  "results/dependency-preflight.log": "de005e0fcb27d0ae2a59a5ff55b6f9a67d7e5b38a337e70bfc289dd32f68fdba",
+  "results/fresh-run.log": "336bcd2849d536b9982a12b834aa0c4a677b594458475addf3c64be714db7698",
+  "FRESH_REPRODUCTION.json": "576ae69a3ec43a950bc819627ad3ca88f62440546033ce36da890cc491ffa55b"
+}

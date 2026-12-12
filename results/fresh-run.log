@@ -1,0 +1,42 @@
+Recorded 48 / 576
+Recorded 96 / 576
+Recorded 144 / 576
+Recorded 192 / 576
+Recorded 240 / 576
+Recorded 288 / 576
+Recorded 336 / 576
+Recorded 384 / 576
+Recorded 432 / 576
+Recorded 480 / 576
+Recorded 528 / 576
+Recorded 576 / 576
+{
+  "cases": 576,
+  "primary_cases": 280,
+  "primary_mean_relative_error": {
+    "released": 0.004190198374329904,
+    "endpoint_corrected": 3.787482357677545e-05,
+    "analytic_reference": 1.3468503208657006e-16
+  },
+  "corrected_minus_released": {
+    "wins": 280,
+    "ties": 0,
+    "losses": 0
+  },
+  "primary_threshold_pass": {
+    "released": 0,
+    "endpoint_corrected": 276,
+    "analytic_reference": 280
+  },
+  "eligible_cases": {
+    "released": 432,
+    "endpoint_corrected": 432,
+    "analytic_reference": 432
+  },
+  "versions": {
+    "tensorflow": "2.20.0",
+    "tfp": "0.25.0",
+    "numpy": "2.3.5"
+  }
+}
+

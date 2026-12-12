@@ -1,0 +1,23 @@
+{
+  "process_exit": 0,
+  "files": {
+    "records.json": {
+      "sha256": "9f51b79719a93964221143c75b40d9d1b04c9d7d0665e9de5aee87a179c96948",
+      "bytes": 588290,
+      "equal": true
+    },
+    "summary.json": {
+      "sha256": "70f3520a97fe53f85b88af9c3dff0f289c12d4760e4b53c4bd4e92f84677f0c1",
+      "bytes": 619,
+      "equal": true
+    },
+    "outputs.npy": {
+      "sha256": "37ccac0bee7536d3bc37960f72a5579ddd98586e4fc63b69399a063e05998b3e",
+      "bytes": 8294528,
+      "equal": true
+    }
+  },
+  "independent_checker": "Independent census, all1728physical sequences, crop offsets, support flags, fit residuals and primary summaries pass",
+  "fresh_directory": "/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/sample-clock-fresh-sfw96mhg",
+  "unchanged_first_case_records": true
+}
