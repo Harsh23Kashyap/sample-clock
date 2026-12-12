@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect a measured sample-clock discrepancy in SimPer's released speed augmentation, with actual waveforms and source-bound evidence."
+    />
+    <title>Sample Clock · Does ×2 mean twice as fast?</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#bench">Skip to the signal bench</a>
+    <header>
+      <a class="brand" href="#"
+        >Sample Clock<span>AN AUGMENTATION REVIEW</span></a
+      ><a href="https://github.com/Harsh23Kashyap/sample-clock"
+        >Code & evidence ↗</a
+      >
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">A COMPONENT STUDY RELATED TO SIMPER</p>
+          <h1>Does ×2 mean<br />twice as fast?</h1>
+          <p class="intro">
+            A one-frame difference in the interpolation grid shifts the
+            requested speed. Inspect the clock, the sampled signal and the
+            correction.
+          </p>
+          <a class="primary" href="#bench"
+            >Open the signal bench <span aria-hidden="true">↘</span></a
+          >
+        </div>
+        <div class="finding">
+          <p class="eyebrow">MEAN RELATIVE FREQUENCY ERROR</p>
+          <div class="big">
+            <span>0.4190%</span><span class="arrow" aria-hidden="true">↓</span
+            ><strong>0.0038%</strong>
+          </div>
+          <p>
+            Released helper → endpoint correction<br />280 short-clip cases
+            below Nyquist
+          </p>
+          <p class="fine">
+            Authored signals. A sampler-level result.<br />No trained-model or
+            clinical gain established.
+          </p>
+        </div>
+      </section>
+      <section id="bench" tabindex="-1">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">01 / THE SIGNAL BENCH</p>
+            <h2>Follow the samples.</h2>
+          </div>
+          <p>
+            576 saved cases · three comparison arms<br />Choose a case, then
+            inspect its timing.
+          </p>
+        </div>
+        <p id="status" role="status">Loading and checking saved evidence…</p>
+        <button id="retry" hidden>Retry loading evidence</button>
+        <div id="work" hidden>
+          <div class="controls">
+            <label
+              >Source length<select id="n">
+                <option value="150">150 frames · 5 seconds</option>
+                <option value="600">600 frames · 20 seconds</option>
+              </select></label
+            ><label
+              >Original frequency<select id="frequency">
+                <option value="0.5">0.5 Hz</option>
+                <option value="1">1 Hz</option>
+                <option value="2" selected>2 Hz</option>
+                <option value="3">3 Hz</option>
+                <option value="4">4 Hz</option>
+                <option value="5">5 Hz</option>
+              </select></label
+            ><label
+              >Requested speed<select id="speed">
+                <option value="0.5">×0.5</option>
+                <option value="0.8">×0.8</option>
+                <option value="1">×1</option>
+                <option value="1.5">×1.5</option>
+                <option value="2" selected>×2</option>
+                <option value="3">×3</option>
+              </select></label
+            ><label
+              >Phase<select id="phase">
+                <option value="0">0°</option>
+                <option value="1">90°</option>
+                <option value="2">180°</option>
+                <option value="3">270°</option>
+              </select></label
+            ><label
+              >Requested clip<select id="mode">
+                <option value="short">Short · N ÷ 3 frames</option>
+                <option value="full">Full · N frames</option>
+              </select></label
+            >
+          </div>
+          <div class="case-header">
+            <div
+              role="group"
+              aria-label="Inspect a comparison arm"
+              id="arms"
+            ></div>
+            <p id="case-id"></p>
+          </div>
+          <div class="readouts">
+            <div>
+              <span>Requested frequency</span><strong id="target"></strong>
+            </div>
+            <div>
+              <span>Fitted output frequency</span
+              ><strong id="observed"></strong>
+            </div>
+            <div>
+              <span>Relative frequency error</span><strong id="error"></strong>
+            </div>
+          </div>
+          <p id="eligibility" class="notice"></p>
+          <p id="case-context"></p>
+          <div class="plot-title">
+            <h3>Actual saved output</h3>
+            <span
+              >Rust: released · Green: correction · Dotted: analytic
+              reference</span
+            >
+          </div>
+          <div
+            class="scroll-chart"
+            tabindex="0"
+            role="region"
+            aria-label="Saved waveform; scroll horizontally on narrow screens"
+          >
+            <svg
+              id="wave"
+              viewBox="0 0 900 280"
+              role="img"
+              aria-labelledby="waveTitle waveDesc"
+            ></svg>
+          </div>
+          <p class="fine">
+            Amplitude is unitless. Time is measured at 30 output samples per
+            second. Vertical dashed lines mark wrap seams for the selected arm.
+          </p>
+          <div class="playback">
+            <button id="play">Play sample trace</button
+            ><label
+              >Inspect sample<input
+                id="sample"
+                type="range"
+                min="0"
+                max="49"
+                value="0" /></label
+            ><output id="sample-value"></output>
+          </div>
+          <div class="clock-strip">
+            <div>
+              <h3>The same sample, two clocks</h3>
+              <p>
+                The released grid spans 0…N. The correction spans 0…N−1,
+                matching the original frame indices.
+              </p>
+            </div>
+            <svg
+              id="clock"
+              viewBox="0 0 540 150"
+              role="img"
+              aria-labelledby="clockTitle clockDesc"
+            ></svg>
+          </div>
+          <p id="position" class="mono"></p>
+          <details>
+            <summary>Exact comparison for this case</summary>
+            <div
+              class="table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="Exact case comparison"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th>Arm</th>
+                    <th>Fitted Hz</th>
+                    <th>Relative error</th>
+                    <th>Support gate</th>
+                    <th>Fit residual MSE</th>
+                  </tr>
+                </thead>
+                <tbody id="case-rows"></tbody>
+              </table>
+            </div>
+          </details>
+          <label class="memo"
+            >Review note · stored on this device<textarea
+              id="note"
+              rows="3"
+              maxlength="4000"
+              placeholder="What timing contract would you check in your own augmentation?"
+            ></textarea>
+          </label>
+          <p id="saved" role="status" class="fine"></p>
+          <div class="downloads">
+            <button id="json">Download case & note · JSON</button
+            ><button id="csv">Download all three waveforms · CSV</button>
+          </div>
+        </div>
+      </section>
+      <section class="results">
+        <p class="eyebrow">02 / THE COMPLETE CENSUS</p>
+        <h2>A smaller clock error.<br />A bounded finding.</h2>
+        <div class="result-layout">
+          <div>
+            <p>
+              The endpoint correction had lower error in all 280 primary cases.
+              It passed the registered 0.1% tolerance in 276. The four misses
+              remain visible in the bench.
+            </p>
+            <button id="miss" disabled>
+              Inspect a corrected threshold miss
+            </button>
+            <p>
+              Wrapping can fill a clip that does not fit the source, but
+              introduces a seam. Only 144 of 288 full-length requests pass the
+              conservative support gate.
+            </p>
+            <button id="wrap" disabled>
+              Inspect a wrapped full-length request
+            </button>
+          </div>
+          <div>
+            <h3>Mean error by source length</h3>
+            <svg
+              id="aggregate"
+              hidden
+              viewBox="0 0 480 210"
+              role="img"
+              aria-labelledby="aggregateTitle aggregateDesc"
+            ></svg>
+            <p class="fine">
+              Paired authored census; no population confidence interval claimed.
+            </p>
+            <h3>Full-length requests eligible for review</h3>
+            <div id="coverage" class="coverage"></div>
+          </div>
+        </div>
+        <details>
+          <summary>Results, exclusions and exact aggregate values</summary>
+          <p>
+            The primary population is 280 short-clip cases below Nyquist. Eight
+            short-clip cases at the exact Nyquist boundary have no reported
+            fitted frequency. All 576 cases remain saved. The analytic reference
+            uses the known signal formula; it is an oracle, not a deployable
+            competing method.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Primary measure</th>
+                  <th>Released</th>
+                  <th>Correction</th>
+                  <th>Reference</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Mean relative error</th>
+                  <td>0.419020%</td>
+                  <td>0.003787%</td>
+                  <td>Approximately 0</td>
+                </tr>
+                <tr>
+                  <th>Within 0.1% tolerance</th>
+                  <td>0/280</td>
+                  <td>276/280</td>
+                  <td>280/280</td>
+                </tr>
+                <tr>
+                  <th>Support gate, all cases</th>
+                  <td>432/576</td>
+                  <td>432/576</td>
+                  <td>432/576</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details>
+          <summary>Study design and what this does not establish</summary>
+          <p>
+            Two source lengths × six frequencies × six speeds × four phases ×
+            two requested lengths gives 576 scalar-sinusoid cases. We executed
+            the released TensorFlow/TFP helper, changed only its interpolation
+            endpoint for the corrected arm, and included an analytic reference.
+            No encoder, training, real video, patient data or downstream task
+            was used.
+          </p>
+          <p>
+            The fit searches a registered range around the known authored
+            target. It is not a blind frequency estimator. Simple clean signals
+            cannot establish a change in the paper’s learned representations or
+            reported accuracy. The authors did not promise the numerical
+            tolerance used here.
+          </p>
+        </details>
+        <details>
+          <summary>Source, first failures and reproduction evidence</summary>
+          <p>
+            Related paper:
+            <a href="https://arxiv.org/abs/2210.03115v2"
+              >SimPer: Simple Self-Supervised Learning of Periodic Targets</a
+            >, Yang et al., ICLR 2023.
+            <a
+              href="https://github.com/YyzHarry/SimPer/tree/1f55d006596596adff2aa116cbd94351ee30741c"
+              >Released code at the tested revision</a
+            >. Source attribution and the
+            <a href="SOURCE_LICENSE.txt">Responsible AI Source Code License</a>
+            are retained.
+          </p>
+          <p>
+            The protocol, harness and independent checker were committed before
+            scoring. The first run failed while serializing its summary; the
+            next saved all artifacts but failed on its final stdout print. Both
+            logs remain in the repository. The saved case records were
+            identical. A clean fresh run reproduced all three artifacts byte for
+            byte, and an independent NumPy checker reconstructed all 1,728
+            sequences.
+          </p>
+          <p>
+            Paper reading covered all 23 pages and appendices. Source reading
+            covered four Python files, readmes, the full license and all 31
+            tutorial cell sources. Stored tutorial outputs are not our runs. See
+            <a href="https://github.com/Harsh23Kashyap/sample-clock"
+              >the repository</a
+            >
+            for the protocol, records, checks and limitations.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>Harsh Kashyap · Independent sampling diagnostic</span
+      ><a href="mailto:harsh.kashyap2001@gmail.com">Contact</a>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
