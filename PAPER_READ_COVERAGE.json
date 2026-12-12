@@ -36,7 +36,7 @@
   "coverage": "main text, references, Algorithm1, AppendixA\u2013E, Tables1\u201322 and figure captions read to EOF",
   "rendered_check": "page5 Figure3 and Eq1/Eq2 visually inspected",
   "sha256": "edc1f7edcd2098e791dfeb4cb245160777d24370b3d785504a8ccbb8d9e4b721",
-  "source_code_reading": "pending; pinned1f55d006596596adff2aa116cbd94351ee30741c,recursive tree saved",
+  "source_code_reading": "All four released src Python files, README, full8516byteRAILlicense, tutorialREADME and all31notebookcell sources/807extractedlines read to EOF. Pinned1f55d006596596adff2aa116cbd94351ee30741c; full14entrytree not truncated. Stored notebook outputs are not our runs.",
   "limitations_noted": [
     "Multiple periodic processes can require fine-tuning; frequency priors explicitly suggested by authors, not our novel idea",
     "No downstream training, model inference or clinical validation performed",

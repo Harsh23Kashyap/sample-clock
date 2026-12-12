@@ -1,0 +1,48 @@
+{
+  "revision": "1f55d006596596adff2aa116cbd94351ee30741c",
+  "tree_entries": 14,
+  "files": {
+    "LICENSE": {
+      "sha256": "081da57df5a01e440fa13800dde5ee0194f5aa9555444351503e762fbf3ef680",
+      "lines": 115,
+      "read_to_eof": true
+    },
+    "README.md": {
+      "sha256": "2f4cf7aab2fadfd5af08bd75f365d55f7a2f75f55b5e1337d3de808eb007a523",
+      "lines": 125,
+      "read_to_eof": true
+    },
+    "tutorial/tutorial.txt": {
+      "sha256": "4afe6d1dcd3ab923e73e15eeb49af3203afde4bb360341af74a9518dbc24c89f",
+      "lines": 807,
+      "read_to_eof": true
+    },
+    "tutorial/README.md": {
+      "sha256": "f6353bd06e1ed903b72e9d0c179e476fc3d90bc152b3a8d73b2bd0bfcace1b0b",
+      "lines": 44,
+      "read_to_eof": true
+    },
+    "src/augmentation.py": {
+      "sha256": "48d5005b04005841346c08db50b3dccaf4f42f54f3fc3f6977c0fd28ae40a10e",
+      "lines": 251,
+      "read_to_eof": true
+    },
+    "src/simper.py": {
+      "sha256": "f12281908d858f332eb606f564d0f001be70731da4245325e7ad4d69e823d25d",
+      "lines": 144,
+      "read_to_eof": true
+    },
+    "src/networks.py": {
+      "sha256": "6dabeb66e05b3a61eace5d6f6a3920a9c576758e7c9c30b64b61a153e8de75ad",
+      "lines": 83,
+      "read_to_eof": true
+    },
+    "src/utils.py": {
+      "sha256": "dfb369c68098c7b75fbcc9140f62dd463d2e4ff7ae69ac3ec1a5d210feb07bf5",
+      "lines": 34,
+      "read_to_eof": true
+    }
+  },
+  "tutorial": "31cells/807extractedlinesread; stored notebook outputs not treated as our runs",
+  "license": "Responsible AI Source Code License v1.0 retained verbatim; authored scalar signals only, no human sensing/diagnosis"
+}
