@@ -82,7 +82,7 @@ def main():
     diffs=[r['arms'][1]['relative_frequency_error']-r['arms'][0]['relative_frequency_error'] for r in primary]
     summary={'cases':len(records),'primary_cases':len(primary),'primary_mean_relative_error':{a:float(np.mean([r['arms'][j]['relative_frequency_error'] for r in primary])) for j,a in enumerate(['released','endpoint_corrected','analytic_reference'])},'corrected_minus_released':{'wins':sum(d< -1e-6 for d in diffs),'ties':sum(abs(d)<=1e-6 for d in diffs),'losses':sum(d>1e-6 for d in diffs)},'primary_threshold_pass':{a:sum(r['arms'][j]['relative_frequency_error']<=.001 for r in primary) for j,a in enumerate(['released','endpoint_corrected','analytic_reference'])},'eligible_cases':{a:sum(r['arms'][j]['eligible'] for r in records) for j,a in enumerate(['released','endpoint_corrected','analytic_reference'])},'versions':{'tensorflow':tf.__version__,'tfp':tfp.__version__,'numpy':np.__version__}}
     (ROOT/'results').mkdir(exist_ok=True)
-    for name,obj in [('records',records),('summary',summary)]: (ROOT/f'results/{name}.json').write_text(json.dumps(obj,indent=2,allow_nan=False)+'\n')
+    for name,obj in [('records',records),('summary',summary)]: (ROOT/f'results/{name}.json').write_text(json.dumps(obj,indent=2,allow_nan=False,default=lambda x:x.item() if isinstance(x,np.generic) else str(x))+'\n')
     np.save(ROOT/'results/outputs.npy',arrays)
     print(json.dumps(summary,indent=2),flush=True)
 if __name__=='__main__':main()

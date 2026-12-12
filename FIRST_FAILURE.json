@@ -1,0 +1,8 @@
+{
+  "state": "all576cases_executed_then_summary_serialization_failed",
+  "log": "results/first-run.log",
+  "records_sha256": "9f51b79719a93964221143c75b40d9d1b04c9d7d0665e9de5aee87a179c96948",
+  "error": "TypeError: Object of type int64 is not JSON serializable",
+  "fix": "Convert NumPy scalar only at JSON serialization; no input/scoring/threshold changes",
+  "rerun_policy": "Repeat same frozen census and require records bytes equal first saved records before analysis"
+}
