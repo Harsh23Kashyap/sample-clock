@@ -84,5 +84,5 @@ def main():
     (ROOT/'results').mkdir(exist_ok=True)
     for name,obj in [('records',records),('summary',summary)]: (ROOT/f'results/{name}.json').write_text(json.dumps(obj,indent=2,allow_nan=False,default=lambda x:x.item() if isinstance(x,np.generic) else str(x))+'\n')
     np.save(ROOT/'results/outputs.npy',arrays)
-    print(json.dumps(summary,indent=2),flush=True)
+    print((ROOT/'results/summary.json').read_text(),flush=True)
 if __name__=='__main__':main()
