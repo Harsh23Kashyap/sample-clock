@@ -8,7 +8,7 @@ SimPer arXiv2210.03115v2, all23pages read. Official source YyzHarry/SimPer at1f5
 
 ## Fixed census and arms
 
-Cartesian product: source lengths150/600, fps30, frequencies0.5/1/2/3/4/5Hz, speeds0.5/0.8/1/1.5/2/3, phases0/pi/2/pi/3pi/2 (four: 0,pi/2,pi,3pi/2), and output lengths floor(N/3) or N. Total576cases. Inputs are authored scalar sinusoids represented as N×1×1×1 videos. All target frequencies remain at or below Nyquist; exact15Hz boundary retained and labelled.
+Cartesian product: source lengths150/600, fps30, frequencies0.5/1/2/3/4/5Hz, speeds0.5/0.8/1/1.5/2/3, four phases (0,pi/2,pi,3pi/2), and output lengths floor(N/3) or N. Total576cases. Inputs are authored scalar sinusoids represented as N×1×1×1 videos. All target frequencies remain at or below Nyquist; exact15Hz boundary retained and labelled.
 
 1. Released native augmentation, unchanged function body, TF/TFP CPU; reset seed20261213 per case.
 2. Endpoint correction: identical native body with only x_ref_max N changed to N−1. Same seed. No other sampling or interpolation changes.
