@@ -1,0 +1,46 @@
+{
+  "paper": "https://arxiv.org/abs/2210.03115v2",
+  "title": "SimPer: Simple Self-Supervised Learning of Periodic Targets",
+  "pages": 23,
+  "physical_text_lines": 1715,
+  "read_ranges": [
+    [
+      1,
+      160
+    ],
+    [
+      161,
+      390
+    ],
+    [
+      391,
+      650
+    ],
+    [
+      651,
+      930
+    ],
+    [
+      931,
+      1190
+    ],
+    [
+      1191,
+      1450
+    ],
+    [
+      1451,
+      1715
+    ]
+  ],
+  "coverage": "main text, references, Algorithm1, AppendixA\u2013E, Tables1\u201322 and figure captions read to EOF",
+  "rendered_check": "page5 Figure3 and Eq1/Eq2 visually inspected",
+  "sha256": "edc1f7edcd2098e791dfeb4cb245160777d24370b3d785504a8ccbb8d9e4b721",
+  "source_code_reading": "pending; pinned1f55d006596596adff2aa116cbd94351ee30741c,recursive tree saved",
+  "limitations_noted": [
+    "Multiple periodic processes can require fine-tuning; frequency priors explicitly suggested by authors, not our novel idea",
+    "No downstream training, model inference or clinical validation performed",
+    "Responsible AI licensing announced; actual license review pending before execution/reuse",
+    "PURE text226 vs Table11 266 test-sample inconsistency retained"
+  ]
+}
