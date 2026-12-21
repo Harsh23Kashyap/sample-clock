@@ -48,9 +48,6 @@ button {
   background: transparent;
   color: var(--ink);
   cursor: pointer;
-  transition:
-    background 0.16s,
-    color 0.16s;
 }
 button:hover {
   background: var(--panel);
@@ -265,7 +262,7 @@ textarea {
 }
 .readouts strong {
   font:
-    clamp(24px, 3vw, 42px)/1.5 "Courier New",
+    clamp(24px, 3vw, 42px) / 1.5 "Courier New",
     monospace;
   letter-spacing: -1px;
 }
@@ -297,7 +294,7 @@ textarea {
 #wave {
   display: block;
   width: 100%;
-  min-width: 650px;
+  height: auto;
 }
 svg text {
   font-family: "Trebuchet MS", Verdana, sans-serif;
@@ -552,4 +549,55 @@ footer {
 button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+/* Keep chart labels at their screen size, including the tablet split layout. */
+#bench {
+  min-height: 100vh;
+}
+.controls > *,
+.clock-strip > *,
+.result-layout > *,
+.hero > * {
+  min-width: 0;
+}
+#clock,
+#aggregate {
+  display: block;
+  height: auto;
+}
+summary {
+  min-height: 44px;
+}
+#sample-table .table-wrap {
+  max-height: 430px;
+}
+#sample-rows td {
+  white-space: nowrap;
+  font:
+    14px/1.6 "Courier New",
+    monospace;
+}
+#sample-rows th {
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+}
+@media (max-width: 380px) {
+  .big {
+    gap: 10px;
+    font-size: 32px;
+  }
+  .primary {
+    gap: 24px;
+  }
+  .readouts strong {
+    font-size: 23px;
+  }
+}
+#sample-table thead th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+  z-index: 1;
 }

@@ -8,17 +8,29 @@
       content="Inspect a measured sample-clock discrepancy in SimPer's released speed augmentation, with actual waveforms and source-bound evidence."
     />
     <title>Sample Clock · Does ×2 mean twice as fast?</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23102c40'/%3E%3Cpath d='M3 16L8 7L16 25L24 7L29 16' fill='none' stroke='%23f0c76d' stroke-width='2'/%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="style.css" />
-  <style id="study-focus-visibility">
-@layer study-focus-visibility {
-  :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
-    outline: 2px solid #ffffff !important;
-    outline-offset: 2px !important;
-    box-shadow: 0 0 0 4px #24342d !important;
-  }
-}
-</style>
-</head>
+    <style id="study-focus-visibility">
+      @layer study-focus-visibility {
+        :where(
+            a,
+            button,
+            input,
+            select,
+            textarea,
+            summary,
+            [tabindex]
+          ):focus-visible {
+          outline: 2px solid #ffffff !important;
+          outline-offset: 2px !important;
+          box-shadow: 0 0 0 4px #24342d !important;
+        }
+      }
+    </style>
+  </head>
   <body>
     <a class="skip" href="#bench">Skip to the signal bench</a>
     <header>
@@ -139,12 +151,7 @@
               reference</span
             >
           </div>
-          <div
-            class="scroll-chart"
-            tabindex="0"
-            role="region"
-            aria-label="Saved waveform; scroll horizontally on narrow screens"
-          >
+          <div class="scroll-chart" role="group" aria-label="Saved waveform">
             <svg
               id="wave"
               viewBox="0 0 900 280"
@@ -184,24 +191,51 @@
           </div>
           <p id="position" class="mono"></p>
           <details>
-            <summary>Exact comparison for this case</summary>
+            <summary>Fitted values for this case</summary>
             <div
               class="table-wrap"
               tabindex="0"
               role="region"
-              aria-label="Exact case comparison"
+              aria-label="Fitted values for this case"
             >
               <table>
                 <thead>
                   <tr>
-                    <th>Arm</th>
-                    <th>Fitted Hz</th>
-                    <th>Relative error</th>
-                    <th>Support gate</th>
-                    <th>Fit residual MSE</th>
+                    <th scope="col">Arm</th>
+                    <th scope="col">Fitted Hz</th>
+                    <th scope="col">Relative error</th>
+                    <th scope="col">Support gate</th>
+                    <th scope="col">Fit residual MSE</th>
                   </tr>
                 </thead>
                 <tbody id="case-rows"></tbody>
+              </table>
+            </div>
+          </details>
+          <details id="sample-table">
+            <summary>Read all saved samples for this case</summary>
+            <p>
+              Zero-based sample indices, time in seconds and the saved
+              amplitudes. Scroll the table to compare all three arms. The
+              waveform CSV contains the same values.
+            </p>
+            <div
+              class="table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="Saved sample values; scroll for all comparison arms"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Sample</th>
+                    <th scope="col">Time (s)</th>
+                    <th scope="col">Released</th>
+                    <th scope="col">Correction</th>
+                    <th scope="col">Analytic reference</th>
+                  </tr>
+                </thead>
+                <tbody id="sample-rows"></tbody>
               </table>
             </div>
           </details>
@@ -215,14 +249,16 @@
           </label>
           <p id="saved" role="status" class="fine"></p>
           <div class="downloads">
-            <button id="json">Download case & note · JSON</button
-            ><button id="csv">Download all three waveforms · CSV</button>
+            <button id="json" disabled>Download case & note · JSON</button
+            ><button id="csv" disabled>
+              Download all three waveforms · CSV
+            </button>
           </div>
         </div>
       </section>
       <section class="results">
         <p class="eyebrow">02 / THE COMPLETE CENSUS</p>
-        <h2>A smaller clock error.<br />A bounded finding.</h2>
+        <h2>Lower timing error.<br />Four misses remain.</h2>
         <div class="result-layout">
           <div>
             <p>
@@ -259,7 +295,7 @@
           </div>
         </div>
         <details>
-          <summary>Results, exclusions and exact aggregate values</summary>
+          <summary>Results, exclusions and aggregate values</summary>
           <p>
             The primary population is 280 short-clip cases below Nyquist. Eight
             short-clip cases at the exact Nyquist boundary have no reported
@@ -271,27 +307,27 @@
             <table>
               <thead>
                 <tr>
-                  <th>Primary measure</th>
-                  <th>Released</th>
-                  <th>Correction</th>
-                  <th>Reference</th>
+                  <th scope="col">Primary measure</th>
+                  <th scope="col">Released</th>
+                  <th scope="col">Correction</th>
+                  <th scope="col">Reference</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th>Mean relative error</th>
+                  <th scope="row">Mean relative error</th>
                   <td>0.419020%</td>
                   <td>0.003787%</td>
                   <td>Approximately 0</td>
                 </tr>
                 <tr>
-                  <th>Within 0.1% tolerance</th>
+                  <th scope="row">Within 0.1% tolerance</th>
                   <td>0/280</td>
                   <td>276/280</td>
                   <td>280/280</td>
                 </tr>
                 <tr>
-                  <th>Support gate, all cases</th>
+                  <th scope="row">Support gate, all cases</th>
                   <td>432/576</td>
                   <td>432/576</td>
                   <td>432/576</td>
